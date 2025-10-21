@@ -29,7 +29,19 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+    const [path, ...params] = queryKey as string[];
+    let url = path;
+    
+    // Handle different query key patterns
+    if (path === "/api/cart" && params.length > 0 && params[0]) {
+      // Cart queries: /api/cart?sessionId=xxx
+      url += `?sessionId=${params[0]}`;
+    } else if (params.length > 0) {
+      // Path parameter queries: /api/products/123
+      url = `${path}/${params.join("/")}`;
+    }
+    
+    const res = await fetch(url, {
       credentials: "include",
     });
 

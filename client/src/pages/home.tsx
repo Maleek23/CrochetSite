@@ -1,0 +1,291 @@
+import { useEffect, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ShoppingBag, Heart, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import bunnyImage from "@assets/generated_images/Pink_crochet_bunny_toy_e5be86a0.png";
+import blanketImage from "@assets/generated_images/Rose_pink_crochet_blanket_d556b779.png";
+import topImage from "@assets/generated_images/Blush_pink_crochet_top_632bc561.png";
+import bearImage from "@assets/generated_images/Cream_crochet_teddy_bear_5028a24a.png";
+
+export default function Home() {
+  const { scrollYProgress } = useScroll();
+  const [isVisible, setIsVisible] = useState(false);
+
+  const heroGradient = useTransform(
+    scrollYProgress,
+    [0, 0.3],
+    ["340deg", "330deg"]
+  );
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <motion.section
+        className="relative min-h-screen flex items-center justify-center overflow-hidden"
+        style={{
+          background: `linear-gradient(${heroGradient}, hsl(340 70% 95%) 0%, hsl(345 60% 88%) 50%, hsl(330 75% 92%) 100%)`,
+        }}
+      >
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern
+                id="crochet-pattern"
+                x="0"
+                y="0"
+                width="40"
+                height="40"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="20" cy="20" r="2" fill="currentColor" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#crochet-pattern)" />
+          </svg>
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 30 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-center lg:text-left"
+            >
+              <motion.h1
+                className="font-accent text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-foreground mb-6"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.9 }}
+                transition={{ duration: 1, delay: 0.4 }}
+              >
+                Handcrafted with Heart
+              </motion.h1>
+              <motion.p
+                className="text-lg sm:text-xl lg:text-2xl text-muted-foreground mb-8"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: isVisible ? 1 : 0 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+              >
+                Every loop tells a story. Discover cozy, artisan-made crochet
+                pieces that bring warmth to your world.
+              </motion.p>
+              <motion.div
+                className="flex flex-wrap gap-4 justify-center lg:justify-start"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 20 }}
+                transition={{ duration: 0.8, delay: 0.8 }}
+              >
+                <Link href="/shop">
+                  <Button
+                    size="lg"
+                    className="text-base sm:text-lg px-8 py-6"
+                    data-testid="button-explore-collection"
+                  >
+                    <ShoppingBag className="mr-2 h-5 w-5" />
+                    Explore Collection
+                  </Button>
+                </Link>
+                <Link href="/about">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="text-base sm:text-lg px-8 py-6 bg-background/50 backdrop-blur-sm"
+                    data-testid="button-our-story"
+                  >
+                    <Heart className="mr-2 h-5 w-5" />
+                    Our Story
+                  </Button>
+                </Link>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.8 }}
+              transition={{ duration: 1, delay: 0.5 }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                  src={bunnyImage}
+                  alt="Featured crochet bunny"
+                  className="w-full h-auto"
+                  data-testid="img-hero-product"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
+              </div>
+              <motion.div
+                className="absolute -bottom-4 -right-4 bg-card border border-card-border rounded-2xl p-6 shadow-lg"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: isVisible ? 1 : 0, x: isVisible ? 0 : 20 }}
+                transition={{ duration: 0.8, delay: 1.2 }}
+              >
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-6 w-6 text-primary" />
+                  <span className="font-accent text-2xl font-semibold">
+                    Handmade with Love
+                  </span>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+
+        <motion.div
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <div className="w-6 h-10 border-2 border-primary rounded-full flex items-start justify-center p-2">
+            <motion.div
+              className="w-1.5 h-1.5 bg-primary rounded-full"
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+          </div>
+        </motion.div>
+      </motion.section>
+
+      {/* Scroll Story Sections */}
+      <ScrollStorySection
+        title="Playful Companions"
+        subtitle="Toys"
+        description="Handcrafted plush friends that bring joy to every cuddle"
+        image={bearImage}
+        link="/shop?category=Toys"
+      />
+
+      <ScrollStorySection
+        title="Cozy Comfort"
+        subtitle="Home Decor"
+        description="Transform your space with artisan-made textures and warmth"
+        image={blanketImage}
+        link="/shop?category=Home Decor"
+        reverse
+      />
+
+      <ScrollStorySection
+        title="Wearable Art"
+        subtitle="Wearables"
+        description="Express yourself with unique, handmade fashion pieces"
+        image={topImage}
+        link="/shop?category=Wearables"
+      />
+
+      {/* CTA Section */}
+      <section className="py-20 sm:py-32 bg-gradient-to-b from-background to-accent/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
+          <motion.h2
+            className="font-accent text-4xl sm:text-5xl lg:text-6xl font-bold mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            Start Your Collection
+          </motion.h2>
+          <motion.p
+            className="text-lg sm:text-xl text-muted-foreground mb-8"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            Discover handcrafted pieces that tell your story
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <Link href="/shop">
+              <Button size="lg" className="text-lg px-10 py-6" data-testid="button-shop-now">
+                <ShoppingBag className="mr-2 h-5 w-5" />
+                Shop Now
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function ScrollStorySection({
+  title,
+  subtitle,
+  description,
+  image,
+  link,
+  reverse = false,
+}: {
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  link: string;
+  reverse?: boolean;
+}) {
+  return (
+    <section className="py-20 sm:py-32 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <div
+          className={`grid lg:grid-cols-2 gap-12 items-center ${
+            reverse ? "lg:grid-flow-dense" : ""
+          }`}
+        >
+          <motion.div
+            className={reverse ? "lg:col-start-2" : ""}
+            initial={{ opacity: 0, x: reverse ? 50 : -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+          >
+            <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
+              {subtitle}
+            </span>
+            <h2 className="font-accent text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+              {title}
+            </h2>
+            <p className="text-lg sm:text-xl text-muted-foreground mb-8">
+              {description}
+            </p>
+            <Link href={link}>
+              <Button
+                variant="outline"
+                size="lg"
+                className="text-base"
+                data-testid={`button-view-${subtitle.toLowerCase()}`}
+              >
+                View Collection
+              </Button>
+            </Link>
+          </motion.div>
+
+          <motion.div
+            className={reverse ? "lg:col-start-1 lg:row-start-1" : ""}
+            initial={{ opacity: 0, x: reverse ? -50 : 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="relative rounded-2xl overflow-hidden shadow-xl hover-elevate transition-all duration-300">
+              <img
+                src={image}
+                alt={title}
+                className="w-full h-auto"
+                data-testid={`img-${subtitle.toLowerCase()}`}
+              />
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
