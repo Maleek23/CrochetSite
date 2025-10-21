@@ -177,8 +177,8 @@ export default function Home() {
         link="/shop?category=Wearables"
       />
 
-      {/* Portfolio Gallery Section */}
-      <section className="py-12 sm:py-16 bg-accent/5">
+      {/* Portfolio Gallery Section - Horizontal Scroll */}
+      <section className="py-12 sm:py-16 bg-accent/5 overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           <motion.div
             className="text-center mb-10"
@@ -191,33 +191,65 @@ export default function Home() {
               Featured Works
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Every creation is a labor of love. Here are some of our favorite handmade pieces that have found loving homes.
+              Every creation is a labor of love. Scroll to explore our favorite handmade pieces.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {[bunnyImage, bearImage, blanketImage, topImage, bunnyImage, bearImage, blanketImage, topImage].map((img, index) => (
+          {/* Horizontal Scrolling Container */}
+          <div className="relative -mx-4 sm:-mx-6 lg:-mx-8">
+            <div className="overflow-x-auto scrollbar-hide px-4 sm:px-6 lg:px-8">
               <motion.div
-                key={index}
-                className="group relative aspect-square rounded-xl overflow-hidden shadow-md hover-elevate transition-all duration-300"
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                data-testid={`gallery-item-${index}`}
+                className="flex gap-4 sm:gap-6 pb-4"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
               >
-                <img
-                  src={img}
-                  alt={`Gallery item ${index + 1}`}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <p className="text-white text-sm font-medium">
-                    Handcrafted with love
-                  </p>
-                </div>
+                {[
+                  { img: bunnyImage, title: "Pink Bunny Plush", category: "Toys" },
+                  { img: bearImage, title: "Cream Teddy Bear", category: "Toys" },
+                  { img: blanketImage, title: "Rose Blanket", category: "Home" },
+                  { img: topImage, title: "Blush Crochet Top", category: "Fashion" },
+                  { img: bunnyImage, title: "Spring Collection", category: "Toys" },
+                  { img: bearImage, title: "Cozy Bears", category: "Toys" },
+                  { img: blanketImage, title: "Warm Throws", category: "Home" },
+                  { img: topImage, title: "Summer Tops", category: "Fashion" },
+                ].map((item, index) => (
+                  <motion.div
+                    key={index}
+                    className="group relative flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[360px]"
+                    initial={{ opacity: 0, x: 50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.6, delay: index * 0.1 }}
+                    data-testid={`gallery-item-${index}`}
+                  >
+                    <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-xl hover-elevate transition-all duration-500">
+                      <motion.img
+                        src={item.img}
+                        alt={item.title}
+                        className="w-full h-full object-cover"
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ duration: 0.4 }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <span className="inline-block text-xs font-semibold text-white/80 uppercase tracking-wider mb-2">
+                          {item.category}
+                        </span>
+                        <h3 className="font-accent text-xl sm:text-2xl font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          {item.title}
+                        </h3>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
               </motion.div>
-            ))}
+            </div>
+            
+            {/* Gradient Fade Edges */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-accent/5 to-transparent pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-accent/5 to-transparent pointer-events-none" />
           </div>
 
           <motion.div
