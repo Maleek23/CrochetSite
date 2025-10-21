@@ -1,4 +1,4 @@
-# StitchCircle - Crochet E-Commerce Website
+# JollyStitches - Crochet E-Commerce Website
 
 ## Overview
 A beautiful, scroll-driven e-commerce website for a handmade crochet brand. Features playful animations, a pink aesthetic, and seamless shopping experience with Stripe integration.

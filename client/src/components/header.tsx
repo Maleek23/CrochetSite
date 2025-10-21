@@ -25,7 +25,7 @@ export function Header() {
               whileHover={{ scale: 1.05 }}
               data-testid="link-logo"
             >
-              StitchCircle
+              JollyStitches
             </motion.div>
           </Link>
 

@@ -17,7 +17,7 @@ export function Footer() {
     },
     onSuccess: () => {
       toast({
-        title: "Welcome to the Stitch Circle!",
+        title: "Welcome to JollyStitches!",
         description: "You've successfully subscribed to our newsletter.",
       });
       setEmail("");
@@ -45,7 +45,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <h3 className="font-accent text-2xl font-bold text-primary mb-4">
-              StitchCircle
+              JollyStitches
             </h3>
             <p className="text-muted-foreground mb-4">
               Handcrafted with heart, stitched with love. Every loop tells a story.
@@ -132,7 +132,7 @@ export function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h4 className="font-semibold text-lg mb-4">Join the Stitch Circle</h4>
+            <h4 className="font-semibold text-lg mb-4">Stay in the Loop</h4>
             <p className="text-sm text-muted-foreground mb-4">
               Get updates on new collections and special offers
             </p>
@@ -164,7 +164,7 @@ export function Footer() {
             artisans who care
           </p>
           <p className="text-xs text-muted-foreground mt-2">
-            © 2024 StitchCircle. All rights reserved.
+            © 2024 JollyStitches. All rights reserved.
           </p>
         </div>
       </div>
