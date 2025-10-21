@@ -6,24 +6,24 @@ export default function About() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-accent/5">
       {/* Hero Section */}
-      <section className="py-20 sm:py-32">
+      <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           <motion.div
-            className="text-center mb-16"
+            className="text-center mb-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="font-accent text-5xl sm:text-6xl lg:text-7xl font-bold mb-6">
+            <h1 className="font-accent text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
               Our Story
             </h1>
-            <p className="text-xl sm:text-2xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
               Where craft meets care, and every loop tells a story
             </p>
           </motion.div>
 
           {/* Split Screen Design */}
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+          <div className="grid lg:grid-cols-2 gap-8 items-center mb-12">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -47,17 +47,17 @@ export default function About() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="space-y-6"
+              className="space-y-4"
             >
-              <h2 className="font-accent text-3xl sm:text-4xl font-bold">
+              <h2 className="font-accent text-2xl sm:text-3xl font-bold">
                 Every Loop Tells a Story
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base text-muted-foreground leading-relaxed">
                 Born from a passion for handmade artistry, our journey began with a
                 simple hook and a ball of yarn. What started as a creative outlet
                 has blossomed into a celebration of craft, care, and color.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base text-muted-foreground leading-relaxed">
                 Each piece we create is more than just a product—it's a labor of
                 love, woven with intention and attention to detail. We believe in
                 the beauty of slow fashion, the warmth of handmade goods, and the
@@ -117,24 +117,24 @@ export default function About() {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 bg-accent/5">
+      <section className="py-12 bg-accent/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <motion.div
-            className="text-center mb-12"
+            className="text-center mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="font-accent text-4xl sm:text-5xl font-bold mb-4">
+            <h2 className="font-accent text-3xl sm:text-4xl font-bold mb-3">
               The Making Process
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base text-muted-foreground">
               From our hooks to your home
             </p>
           </motion.div>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {[
               {
                 step: "01",

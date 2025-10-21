@@ -26,7 +26,7 @@ export default function Home() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <motion.section
-        className="relative min-h-screen flex items-center justify-center overflow-hidden"
+        className="relative min-h-[500px] sm:min-h-[600px] lg:min-h-[650px] flex items-center justify-center overflow-hidden py-16 sm:py-20"
         style={{
           background: `linear-gradient(${heroGradient}, hsl(340 70% 95%) 0%, hsl(345 60% 88%) 50%, hsl(330 75% 92%) 100%)`,
         }}
@@ -58,7 +58,7 @@ export default function Home() {
               className="text-center lg:text-left"
             >
               <motion.h1
-                className="font-accent text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-foreground mb-6"
+                className="font-accent text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-4"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.9 }}
                 transition={{ duration: 1, delay: 0.4 }}
@@ -66,7 +66,7 @@ export default function Home() {
                 Handcrafted with Heart
               </motion.h1>
               <motion.p
-                className="text-lg sm:text-xl lg:text-2xl text-muted-foreground mb-8"
+                className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: isVisible ? 1 : 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
@@ -110,11 +110,11 @@ export default function Home() {
               transition={{ duration: 1, delay: 0.5 }}
               className="relative"
             >
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl max-w-md mx-auto lg:max-w-full">
                 <img
                   src={bunnyImage}
                   alt="Featured crochet bunny"
-                  className="w-full h-auto"
+                  className="w-full h-auto object-cover max-h-[350px] sm:max-h-[400px]"
                   data-testid="img-hero-product"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
@@ -178,10 +178,10 @@ export default function Home() {
       />
 
       {/* CTA Section */}
-      <section className="py-20 sm:py-32 bg-gradient-to-b from-background to-accent/10">
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-background to-accent/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
           <motion.h2
-            className="font-accent text-4xl sm:text-5xl lg:text-6xl font-bold mb-6"
+            className="font-accent text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -190,7 +190,7 @@ export default function Home() {
             Start Your Collection
           </motion.h2>
           <motion.p
-            className="text-lg sm:text-xl text-muted-foreground mb-8"
+            className="text-base sm:text-lg text-muted-foreground mb-6"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -233,7 +233,7 @@ function ScrollStorySection({
   reverse?: boolean;
 }) {
   return (
-    <section className="py-20 sm:py-32 overflow-hidden">
+    <section className="py-10 sm:py-16 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div
           className={`grid lg:grid-cols-2 gap-12 items-center ${
@@ -250,10 +250,10 @@ function ScrollStorySection({
             <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
               {subtitle}
             </span>
-            <h2 className="font-accent text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+            <h2 className="font-accent text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               {title}
             </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground mb-8">
+            <p className="text-base sm:text-lg text-muted-foreground mb-6">
               {description}
             </p>
             <Link href={link}>
@@ -275,11 +275,11 @@ function ScrollStorySection({
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-xl hover-elevate transition-all duration-300">
+            <div className="relative rounded-2xl overflow-hidden shadow-xl hover-elevate transition-all duration-300 max-w-md mx-auto lg:max-w-full">
               <img
                 src={image}
                 alt={title}
-                className="w-full h-auto"
+                className="w-full h-auto object-cover max-h-[300px] sm:max-h-[350px]"
                 data-testid={`img-${subtitle.toLowerCase()}`}
               />
             </div>
