@@ -177,6 +177,65 @@ export default function Home() {
         link="/shop?category=Wearables"
       />
 
+      {/* Portfolio Gallery Section */}
+      <section className="py-12 sm:py-16 bg-accent/5">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+          <motion.div
+            className="text-center mb-10"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="font-accent text-3xl sm:text-4xl lg:text-5xl font-bold mb-3">
+              Featured Works
+            </h2>
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Every creation is a labor of love. Here are some of our favorite handmade pieces that have found loving homes.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {[bunnyImage, bearImage, blanketImage, topImage, bunnyImage, bearImage, blanketImage, topImage].map((img, index) => (
+              <motion.div
+                key={index}
+                className="group relative aspect-square rounded-xl overflow-hidden shadow-md hover-elevate transition-all duration-300"
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                data-testid={`gallery-item-${index}`}
+              >
+                <img
+                  src={img}
+                  alt={`Gallery item ${index + 1}`}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                  <p className="text-white text-sm font-medium">
+                    Handcrafted with love
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            className="mt-10 text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <Link href="/shop">
+              <Button variant="outline" size="lg" data-testid="button-view-all-works">
+                View All Products
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-12 sm:py-16 bg-gradient-to-b from-background to-accent/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">

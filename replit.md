@@ -4,6 +4,16 @@
 A beautiful, scroll-driven e-commerce website for a handmade crochet brand. Features playful animations, a pink aesthetic, and seamless shopping experience with Stripe integration.
 
 ## Recent Changes
+- **October 21, 2024**: Branding update and UX improvements
+  - Rebranded from StitchCircle to JollyStitches across all pages and components
+  - Reduced scroll section heights for better user experience (hero from full-screen to 500-650px, sections from py-20/32 to py-10/16)
+  - Optimized image sizes with max-height constraints (350-400px for hero, 300-350px for category images)
+  - Added Featured Works portfolio/gallery section on home page with 8-item responsive grid
+  - Reduced font sizes proportionally to match more compact design
+  - Fixed session management and cart clearing bugs
+  - Improved query key structure for proper cache invalidation
+  - Added server-side payment amount calculation for Stripe security
+
 - **October 21, 2024**: Initial MVP implementation
   - Created complete data schema for products, cart, orders, and newsletter
   - Built all frontend pages: Home, Shop, Product Detail, Cart, Checkout, About, Order Success
