@@ -1,0 +1,69 @@
+You are a senior UI/UX designer tasked with designing a creative, scroll-driven e-commerce website for a crochet brand.
+The goal is to sell crochet products while building a memorable brand identity that feels playful, artistic, modern, and slightly whimsical.
+The brand’s signature color is pink, with soft complementary hues like cream, rose, and gold thread tones.
+
+🎯 Brand Concept
+	•	Brand vibe: Cozy + modern artistry. Handcrafted textures with digital polish.
+	•	Audience: Creative women aged 20–40 who love design, handmade fashion, and self-expression.
+	•	Brand values: Craft, care, color, joy.
+
+⸻
+
+🧭 UX Flow
+	1.	Hero Section:
+	•	Animated crochet yarn threads unspool into the brand logo.
+	•	Scroll-triggered transition: the yarn reveals a featured product (like a plush toy or crochet top).
+	•	Background: soft pink gradient that subtly shifts hue as you scroll.
+	2.	Scroll Story Section:
+	•	Parallax scenes: the yarn weaves across the screen forming text (“Handcrafted with heart”).
+	•	Each scroll section shows a product category (Toys, Home Decor, Wearables) emerging as if being “stitched” onto the page.
+	3.	Product Gallery (Shop Section):
+	•	Grid layout with playful hover effects — product details “pop” like loops of yarn expanding.
+	•	Micro-animations of yarn loops or spinning crochet hooks as loading indicators.
+	•	Include a “Bundle Builder” or “Custom Order” option for personalization.
+	4.	About Section:
+	•	Split-screen design: left side shows slow-motion crochet video; right side has short storytelling text in cursive font: “Every loop tells a story.”
+	•	Add scroll fade-in effect with subtle handmade illustrations (buttons, yarn balls, patterns).
+	5.	Footer:
+	•	Include soft fabric textures and social links as “stitched-on” patches.
+	•	Newsletter signup with playful copy: “Join the Stitch Circle.”
+
+⸻
+
+🎨 Visual + Interaction Style
+	•	Colors: Shades of pink (blush, rose, fuchsia) + cream + warm beige.
+	•	Typography: Friendly rounded sans-serif + hand-drawn accent font for headers.
+	•	Textures: Crochet patterns, yarn shadows, fabric overlays for depth.
+	•	Animations: Gentle scroll-driven motion; smooth parallax; yarn-thread transitions.
+	•	Interactive Easter Eggs: Clicking certain yarn balls triggers fun animations or reveals quotes.
+
+⸻
+
+🛒 E-Commerce Features
+	•	Clean Shopify/Wix/Framer product layout integration.
+	•	Sticky “cart” button shaped like a ball of yarn.
+	•	Product pages with macro close-ups to show stitch detail.
+	•	Reviews displayed as “customer stitches” (threaded comment bubbles).
+
+⸻
+
+✨ Extra Touches
+	•	Subtle ASMR-style sound when hovering over elements (soft stitch sounds).
+	•	Custom 404 page: “Oops, that thread unraveled!” with a yarn animation leading back home.
+	•	Include optional blog or tutorial section titled “The Stitch Journal.”
+
+⸻
+
+🧠 Deliverables
+
+Generate:
+	1.	Website layout wireframe ideas
+	2.	UI moodboard
+	3.	Scroll interaction plan
+	4.	Brand tone guidelines
+	5.	Copy ideas for headlines, buttons, and section intros
+
+⸻
+
+💬 Tone of voice: Warm, creative, handmade, cheerful, feminine, authentic.
+Avoid anything overly commercial — this should feel like art meets comfort.
